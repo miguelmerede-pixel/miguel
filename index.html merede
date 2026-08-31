@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Club Corinthians Paulista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #161616;
+            --bg-card-hover: #1c1c1c;
+            --border: #2a2a2a;
+            --border-light: #3a3a3a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --text-muted: #6b6b6b;
+            --white: #ffffff;
+            --accent: #ffffff;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.5);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: relative;
+            background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 48px 24px 56px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,255,255,0.06) 0%, transparent 60%),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 12px,
+                    rgba(255,255,255,0.015) 12px,
+                    rgba(255,255,255,0.015) 24px
+                );
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .subtitulo {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+
+        section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            transition: border-color var(--transition);
+        }
+
+        section:hover {
+            border-color: var(--border-light);
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-light), transparent);
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            margin-bottom: 16px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .destaque {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* ===== CORES ===== */
+        .cores {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .cor {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--border-light);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .preto { background: #000; }
+        .branco { background: #fff; }
+
+        .cores span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-left: 4px;
+        }
+
+        /* ===== TÍTULOS ===== */
+        .titulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .titulo-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 24px 16px;
+            text-align: center;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .titulo-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .titulo-card h3 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .titulo-card span {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        /* ===== INFO GRID ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .info-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px 22px;
+            transition: border-color var(--transition);
+        }
+
+        .info-box:hover {
+            border-color: var(--border-light);
+        }
+
+        .info-box strong {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .info-box span,
+        .info-box {
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* ===== GALERIA ===== */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .galeria-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .galeria-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .galeria-item .legenda {
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            header {
+                padding: 36px 20px 44px;
+            }
+
+            .logo {
+                letter-spacing: 3px;
+            }
+
+            section {
+                padding: 28px 20px;
+            }
+
+            .titulos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .titulo-card span {
+                font-size: 1.9rem;
+            }
+
+            .galeria-item img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="badge">Desde 1910</div>
+        <div class="logo">CORINTHIANS</div>
+        <div class="subtitulo">Sport Club Corinthians Paulista</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section>
+        <h2>Sobre o Clube</h2>
+        <p>
+            O <span class="destaque">Sport Club Corinthians Paulista</span> é um dos clubes de futebol mais tradicionais e populares do Brasil.
+            Fundado em <span class="destaque">1º de setembro de 1910</span>, no bairro do Bom Retiro, em São Paulo,
+            o clube nasceu da paixão de um grupo de operários que queria criar um time “do povo”.
+        </p>
+        <p>
+            Conhecido como <span class="destaque">Timão</span>, o Corinthians carrega a identidade de ser o time da torcida mais apaixonada
+            e fiel do país. Suas cores oficiais são o <span class="destaque">preto e o branco</span>.
+        </p>
+        <div class="cores">
+            <div class="cor preto" title="Preto"></div>
+            <div class="cor branco" title="Branco"></div>
+            <span>Preto &amp; Branco</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Principais Títulos</h2>
+        <div class="titulos">
+            <div class="titulo-card">
+                <h3>Brasileirão</h3>
+                <span>7</span>
+            </div>
+            <div class="titulo-card">
+                <h3>Copa do Brasil</h3>
+                <span>4</span>
+            </div>
+            <div class="titulo-card">
+                <h3>Libertadores</h3>
+                <span>1</span>
+            </div>
+            <div class="titulo-card">
+                <h3>Mundial</h3>
+                <span>2</span>
+            </div>
+            <div class="titulo-card">
+                <h3>Paulistão</h3>
+                <span>31</span>
+            </div>
+            <div class="titulo-card">
+                <h3>Recopa</h3>
+                <span>1</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Informações do Clube</h2>
+        <div class="info-grid">
+            <div class="info-box">
+                <strong>Estádio</strong>
+                Neo Química Arena<br>
+                <span style="color: var(--text-muted); font-size: 0.9rem; font-weight: 400;">Itaquera, São Paulo</span>
+            </div>
+            <div class="info-box">
+                <strong>Capacidade</strong>
+                Aproximadamente 47.000 torcedores
+            </div>
+            <div class="info-box">
+                <strong>Mascote</strong>
+                Mosqueteiro
+            </div>
+            <div class="info-box">
+                <strong>Apelidos</strong>
+                Timão, Coringão, Time do Povo
+            </div>
+            <div class="info-box">
+                <strong>Fundação</strong>
+                1º de setembro de 1910
+            </div>
+            <div class="info-box">
+                <strong>Torcida</strong>
+                Uma das maiores do Brasil
+            </div>
+        </div>
+    </section>
+
+    <!-- NOVA SEÇÃO DE IMAGENS -->
+    <section>
+        <h2>Galeria</h2>
+        <div class="galeria">
+            <div class="galeria-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Mosaico_3D_Arena_Corinthians.jpg" alt="Mosaico da torcida do Corinthians">
+                <div class="legenda">Mosaico 3D da Fiel na Arena</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Arena_Corinthians_Pitch.jpg" alt="Gramado da Neo Química Arena">
+                <div class="legenda">Neo Química Arena</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://blog.aricanduva.com.br/wp-content/uploads/2020/09/Evolu%C3%A7%C3%A3o_Uniforme_Corinthians-2.png" alt="Sport Club Corinthians Paulista">
+                <div class="legenda">Primeiro Uniforme do Corinthians</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>História Resumida</h2>
+        <p>
+            O Corinthians foi fundado por cinco operários: Joaquim Américo Nagamine, Antônio Pereira,
+            Rafael Perrone, Anselmo Correia e Carlos Silva. O nome foi inspirado no time inglês Corinthian Football Club,
+            que havia feito uma turnê pelo Brasil na época.
+        </p>
+        <p>
+            Ao longo de mais de 110 anos, o clube conquistou títulos importantes, enfrentou crises,
+            mas sempre contou com a força da sua torcida. A conquista do Mundial de Clubes em 2000 e 2012
+            e da Libertadores em 2012 estão entre os momentos mais marcantes da história alvinegra.
+        </p>
+        <p>
+            O lema “<span class="destaque">Corinthians Minha Vida, Corinthians Minha História, Corinthians Meu Amor</span>”
+            resume bem o sentimento da nação corinthiana.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Sport Club Corinthians Paulista — Desde 1910</p>
+    <p>Feito com 🖤🤍 pela Fiel</p>
+</footer>
+
+</body>
+</html>
